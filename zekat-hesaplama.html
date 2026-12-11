@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detaylı Zekat Hesaplama 2026 - Nisap ve Borç Düşümü | parahesap.site</title>
+    <meta name="description" content="Altın, döviz, nakit ve borçlarınızı girerek güncel nisap eşiğine göre %2.5 zekat tutarınızı kolayca hesaplayın.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://parahesap.site/zekat-hesaplama.html">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text y='.9em' font-size='90' fill='white'>₺</text></svg>">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2881789176542881" crossorigin="anonymous"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKXWCDPHMF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GKXWCDPHMF');
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-main">
+            <a href="index.html" class="brand-box">
+                <div class="logo-icon">₺</div>
+                <div>
+                    <div class="brand-title">parahesap.site</div>
+                    <div class="brand-sub">Faizsiz Finans, Zekat ve Hesaplama Rehberi</div>
+                </div>
+            </a>
+            <button class="dark-btn" onclick="toggleDarkMode()" aria-label="Tema değiştir">🌙</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="live-ticker-bar">
+            <div class="ticker-inner">
+                <span class="ticker-span">💵 USD/TRY: <strong id="t-usd">Yükleniyor...</strong></span>
+                <span class="ticker-span">💶 EUR/TRY: <strong id="t-eur">Yükleniyor...</strong></span>
+                <span class="ticker-span">💷 GBP/TRY: <strong id="t-gbp">Yükleniyor...</strong></span>
+                <span class="ticker-span">🏆 Gram Altın (Ref): <strong id="t-gold">3.150,00 TL</strong></span>
+                <span class="ticker-span">🟡 Çeyrek Altın (Ref): <strong id="t-ceyrek">5.150,00 TL</strong></span>
+                <span class="ticker-span">📡 Kaynak: <strong id="t-status">Güncelleniyor...</strong></span>
+            </div>
+        </div>
+
+        <nav class="tabs-nav" aria-label="Ana menü">
+            <a href="index.html" class="tab-btn">🔄 Canlı Çevirici</a>
+            <a href="zekat-hesaplama.html" class="tab-btn active">⚖️ Zekat Hesapla</a>
+            <a href="fitre-nisap.html" class="tab-btn">🕌 Fitre / Nisap</a>
+            <a href="kar-payi-hesaplama.html" class="tab-btn">📈 Kâr Payı</a>
+            <a href="murabaha-finansman.html" class="tab-btn">🏦 Finansman</a>
+            <a href="gecmis-kurlar.html" class="tab-btn">🕒 Geçmiş Kurlar</a>
+            <a href="bist-katilim.html" class="tab-btn">📊 BIST Katılım</a>
+            <a href="sozluk.html" class="tab-btn">🔤 Sözlük</a>
+            <a href="blog/index.html" class="tab-btn">📝 Finans Blogu</a>
+        </nav>
+
+        <main>
+            
+<div class="main-card">
+    <div class="card-header"><h1>⚖️ Detaylı Zekat Hesaplama Modülü</h1></div>
+    <div class="info-note">📌 Hanefi mezhebine göre 80.18 gram altın (nisap) değerine ulaşan ve üzerinden bir kameri yıl geçen net varlıklarınızdan %2,5 (1/40) oranında zekat verilir.</div>
+    <div class="form-grid">
+        <div class="form-group"><label for="z-tl">Nakit / Banka TL Varlıkları (TL)</label><input type="number" id="z-tl" value="0"></div>
+        <div class="form-group"><label for="z-usd">Dolar Varlıkları (USD)</label><input type="number" id="z-usd" value="0"></div>
+        <div class="form-group"><label for="z-eur">Euro Varlıkları (EUR)</label><input type="number" id="z-eur" value="0"></div>
+        <div class="form-group"><label for="z-altin">Altın Varlıkları (Gram - 24 Ayar Eşdeğeri)</label><input type="number" id="z-altin" value="0"></div>
+        <div class="form-group"><label for="z-gram-fiyat">Referans Gram Altın Fiyatı (TL)</label><input type="number" id="z-gram-fiyat" value="3150"></div>
+        <div class="form-group"><label for="z-borc-tl" style="color:var(--danger);">Vadesi Gelmiş Borçlar (TL)</label><input type="number" id="z-borc-tl" value="0"></div>
+    </div>
+    <div class="btn-flex">
+        <button class="btn-action" onclick="hesaplaZekat()">Zekat Miktarını Hesapla</button>
+        <button class="btn-reset" onclick="sifirlaZekat()">Sıfırla</button>
+    </div>
+    <div id="zekat-sonuc" class="res-card res-green" style="display:none;">
+        <div class="res-title">HESAPLANAN ZEKAT TUTARI (%2,5)</div>
+        <div class="res-val" id="res-zekat">0,00 TL</div>
+        <div class="res-sub" id="res-net">Net Matrah: 0,00 TL</div>
+    </div>
+</div>
+
+<div class="main-card guide-section">
+    <h2>Zekat Nasıl Hesaplanır? Adım Adım Rehber</h2>
+    <p>Zekat, İslam'ın beş temel şartından biri olan mali bir ibadettir. Temel kural olarak, kişinin asli ihtiyaçları ve vadesi gelmiş borçları düşüldüğten sonra elinde kalan birikiminin <strong>nisap miktarına</strong> ulaşması ve bu varlığın üzerinden bir kameri yıl (354 gün) geçmesi gerekir.</p>
+    <h3>1. Zekata Tabi Varlıklar Nelerdir?</h3>
+    <ul>
+        <li><strong>Nakit ve Banka Mevduatları:</strong> Vadesiz hesaplar, katılma hesapları ve elde tutulan nakit TL birikimleri.</li>
+        <li><strong>Döviz ve Kıymetli Madenler:</strong> USD, EUR, GBP gibi yabancı paralar ile has altın, ziynet altını ve gümüş.</li>
+        <li><strong>Ticari Mallar ve Yatırımlar:</strong> Satış amacıyla tutulan ticari emtia, alım-satım amaçlı hisse senetleri (katılım endeksi kriterlerine göre) ve tahsil edilebilir alacaklar.</li>
+    </ul>
+    <h3>2. Örnek Zekat Hesaplama Senaryosu</h3>
+    <p>Gram altının 3.150 TL olduğu bir dönemde 80.18 gram üzerinden nisap eşiği <strong>252.567 TL</strong> olur. Bir kişinin 150.000 TL nakit parası, 3.000 USD dövizi (105.600 TL) ve 20 gram altını (63.000 TL) varsa toplam brüt varlığı 318.600 TL'dir. Vadesi gelmiş 30.000 TL kredi kartı/tedarikçi borcu düşüldüğünde net matrah <strong>288.600 TL</strong> kalır. Bu tutar nisap eşiğini geçtiği için %2,5 oranında <strong>7.215 TL</strong> zekat verilir.</p>
+    <h3>3. Ziynet Altınları Zekata Dahil midir?</h3>
+    <p>Hanefi mezhebine göre kadının veya erkeğin sahip olduğu altın ve gümüş ziynet eşyaları kullanım amacı ne olursa olsun nisap hesabına katılır. Şafii, Maliki ve Hanbeli mezheplerinde ise örfe uygun miktarda günlük kullanılan ziynet eşyaları zekattan muaf tutulur. Detaylı karşılaştırma için <a href="blog/ziynet-altin-zekati.html">Ziynet Altınlarının Zekatı</a> yazımızı okuyabilirsiniz.</p>
+    <div class="faq-item">
+        <h3>Oturduğum ev veya kullandığım araba için zekat gerekir mi?</h3>
+        <p>Hayır. Kişinin ikamet ettiği konut, günlük kullandığı araç ve temel ev eşyaları asli ihtiyaç (havaic-i asliye) sayıldığı için zekata tabi değildir.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Uzun vadeli konut kredisi borcunun tamamı düşülür mü?</h3>
+        <p>Güncel fıkhi yaklaşımlarda, uzun vadeli taksitli borçların tamamını değil, içinde bulunulan yıl içinde ödenecek (vadesi yakın) taksit tutarlarını matrahtan düşmek daha yaygın kabul görmektedir.</p>
+    </div>
+</div>
+
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="hakkimizda.html">Hakkımızda</a>
+                <a href="iletisim.html">İletişim</a>
+                <a href="gizlilik-politikasi.html">Gizlilik Politikası</a>
+                <a href="kullanim-sartlari.html">Kullanım Şartları</a>
+                <a href="blog/index.html">Finans Blogu</a>
+            </div>
+            <div class="disclaimer-box">
+                <strong>Bilgilendirme ve Sorumluluk Reddi:</strong> parahesap.site üzerinde sunulan tüm hesaplama araçları, döviz/altın simülasyonları ve rehber içerikleri yalnızca genel bilgilendirme amaçlıdır. Yatırım tavsiyesi veya resmi dini fetva niteliği taşımaz; kesin mali ve fıkhi kararlarınız için yetkili kurumlara danışınız.
+            </div>
+            <div>© 2026 parahesap.site — Tüm hakları saklıdır.</div>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+</html>

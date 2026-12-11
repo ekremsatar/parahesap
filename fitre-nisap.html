@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitre ve Nisap Eşiği Hesaplama | parahesap.site</title>
+    <meta name="description" content="80.18 gram altın üzerinden güncel nisap sınırını ve aile bireyi sayısına göre toplam fitre tutarını hesaplayın.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://parahesap.site/fitre-nisap.html">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text y='.9em' font-size='90' fill='white'>₺</text></svg>">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2881789176542881" crossorigin="anonymous"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKXWCDPHMF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GKXWCDPHMF');
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-main">
+            <a href="index.html" class="brand-box">
+                <div class="logo-icon">₺</div>
+                <div>
+                    <div class="brand-title">parahesap.site</div>
+                    <div class="brand-sub">Faizsiz Finans, Zekat ve Hesaplama Rehberi</div>
+                </div>
+            </a>
+            <button class="dark-btn" onclick="toggleDarkMode()" aria-label="Tema değiştir">🌙</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="live-ticker-bar">
+            <div class="ticker-inner">
+                <span class="ticker-span">💵 USD/TRY: <strong id="t-usd">Yükleniyor...</strong></span>
+                <span class="ticker-span">💶 EUR/TRY: <strong id="t-eur">Yükleniyor...</strong></span>
+                <span class="ticker-span">💷 GBP/TRY: <strong id="t-gbp">Yükleniyor...</strong></span>
+                <span class="ticker-span">🏆 Gram Altın (Ref): <strong id="t-gold">3.150,00 TL</strong></span>
+                <span class="ticker-span">🟡 Çeyrek Altın (Ref): <strong id="t-ceyrek">5.150,00 TL</strong></span>
+                <span class="ticker-span">📡 Kaynak: <strong id="t-status">Güncelleniyor...</strong></span>
+            </div>
+        </div>
+
+        <nav class="tabs-nav" aria-label="Ana menü">
+            <a href="index.html" class="tab-btn">🔄 Canlı Çevirici</a>
+            <a href="zekat-hesaplama.html" class="tab-btn">⚖️ Zekat Hesapla</a>
+            <a href="fitre-nisap.html" class="tab-btn active">🕌 Fitre / Nisap</a>
+            <a href="kar-payi-hesaplama.html" class="tab-btn">📈 Kâr Payı</a>
+            <a href="murabaha-finansman.html" class="tab-btn">🏦 Finansman</a>
+            <a href="gecmis-kurlar.html" class="tab-btn">🕒 Geçmiş Kurlar</a>
+            <a href="bist-katilim.html" class="tab-btn">📊 BIST Katılım</a>
+            <a href="sozluk.html" class="tab-btn">🔤 Sözlük</a>
+            <a href="blog/index.html" class="tab-btn">📝 Finans Blogu</a>
+        </nav>
+
+        <main>
+            
+<div class="main-card">
+    <div class="card-header"><h1>🕌 Fitre (Sadaka-i Fıtır) ve Nisap Eşiği Hesaplayıcı</h1></div>
+    <div class="info-note">📌 Nisap miktarı 80.18 gram (20 miskal) altın karşılığıdır. Fitre tutarı ise her yıl Diyanet İşleri Başkanlığı tarafından asgari tutar olarak açıklanır; kişi kendi günlük gıda harcamasına göre daha yüksek bir tutar da belirleyebilir.</div>
+    <div class="form-grid">
+        <div class="form-group"><label for="gram-fiyat">Gram Altın Referans Fiyatı (TL)</label><input type="number" id="gram-fiyat" value="3150" oninput="hesaplaNisapFitre()"></div>
+        <div class="form-group"><label for="kisi-sayisi">Aile Birey Sayısı</label><input type="number" id="kisi-sayisi" value="4" oninput="hesaplaNisapFitre()"></div>
+        <div class="form-group"><label for="fitre-birim">Kişi Başı Fitre Tutarı (TL)</label><input type="number" id="fitre-birim" value="180" oninput="hesaplaNisapFitre()"></div>
+    </div>
+    <button class="btn-action" onclick="hesaplaNisapFitre()">Hesapla</button>
+    <div class="form-grid" style="margin-top:14px;">
+        <div class="res-card res-green"><div class="res-title">NİSAP EŞİĞİ (80.18 GR ALTIN)</div><div class="res-val" id="res-nisap-esik">252.567,00 TL</div></div>
+        <div class="res-card res-yellow"><div class="res-title">TOPLAM SADAKA-İ FITIR</div><div class="res-val" id="res-toplam-fitre">720,00 TL</div></div>
+    </div>
+</div>
+
+<div class="main-card guide-section">
+    <h2>Nisap Eşiği ve Fitre Hakkında Bilmeniz Gerekenler</h2>
+    <p><strong>Nisap</strong>, İslam hukukunda zekat, fitre ve kurban gibi mali ibadetlerle yükümlü olmanın asgari zenginlik ölçüsüdür. Peygamber Efendimiz döneminde 20 miskal altın olarak belirlenen bu ölçü, günümüzde yaklaşık <strong>80.18 gram</strong> (bazı kaynaklarda 85 gram) saf altına karşılık gelir.</p>
+    <h3>Fitre Kimlere Vaciptir ve Ne Zaman Verilir?</h3>
+    <p>Ramazan ayının sonuna yetişen ve temel ihtiyaçlarının dışında nisap miktarı mala sahip olan her Müslüman, kendisi ve bakmakla yükümlü olduğu küçük çocukları için fitre vermekle yükümlüdür. Fitre ödemesinde malın üzerinden bir yıl geçmesi şartı aranmaz.</p>
+    <ul>
+        <li><strong>Ödeme Zamanı:</strong> Fitrenin Ramazan Bayramı namazından önce verilmesi müstehaptır; ancak ihtiyaç sahiplerinin bayram hazırlığı yapabilmesi için Ramazan ayı içinde ödenmesi de caizdir.</li>
+        <li><strong>Miktar Belirleme:</strong> Açıklanan rakam en alt sınırdır. İmkânı olan kişilerin kendi bir günlük (iki öğün) normal gıda harcamasını esas alarak fitre vermesi daha faziletlidir.</li>
+        <li><strong>Kimlere Verilir?</strong> Zekat verilebilen ihtiyaç sahiplerine verilir; anne, baba, dede, nine, eş ve çocuklara verilmez.</li>
+    </ul>
+    <div class="faq-item">
+        <h3>Fitre tutarı altın mı yoksa nakit olarak mı ödenir?</h3>
+        <p>Hem gıda maddesi olarak ayni hem de günümüz şartlarında ihtiyaç sahibinin ihtiyacını daha rahat karşılayabilmesi için nakit para olarak ödenmesi uygundur.</p>
+    </div>
+</div>
+
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="hakkimizda.html">Hakkımızda</a>
+                <a href="iletisim.html">İletişim</a>
+                <a href="gizlilik-politikasi.html">Gizlilik Politikası</a>
+                <a href="kullanim-sartlari.html">Kullanım Şartları</a>
+                <a href="blog/index.html">Finans Blogu</a>
+            </div>
+            <div class="disclaimer-box">
+                <strong>Bilgilendirme ve Sorumluluk Reddi:</strong> parahesap.site üzerinde sunulan tüm hesaplama araçları, döviz/altın simülasyonları ve rehber içerikleri yalnızca genel bilgilendirme amaçlıdır. Yatırım tavsiyesi veya resmi dini fetva niteliği taşımaz; kesin mali ve fıkhi kararlarınız için yetkili kurumlara danışınız.
+            </div>
+            <div>© 2026 parahesap.site — Tüm hakları saklıdır.</div>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+</html>

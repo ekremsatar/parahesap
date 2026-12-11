@@ -2,37 +2,82 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://parahesap.site/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://parahesap.site/blog/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <loc>https://parahesap.site/zekat-hesaplama.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://parahesap.site/tum-hesaplamalar.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <loc>https://parahesap.site/fitre-nisap.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://parahesap.site/gizlilik-politikasi.html</loc>
-    <lastmod>2026-09-18</lastmod>
-    <priority>0.5</priority>
+    <loc>https://parahesap.site/kar-payi-hesaplama.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://parahesap.site/kullanim-sartlari.html</loc>
-    <lastmod>2026-09-18</lastmod>
-    <priority>0.5</priority>
+    <loc>https://parahesap.site/murabaha-finansman.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://parahesap.site/gecmis-kurlar.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://parahesap.site/bist-katilim.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://parahesap.site/sozluk.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://parahesap.site/blog/index.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://parahesap.site/blog/ziynet-altin-zekati.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://parahesap.site/blog/katilma-hesabi-mevduat-farki.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://parahesap.site/blog/sukuk-kira-sertifikasi-nedir.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://parahesap.site/hakkimizda.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://parahesap.site/iletisim.html</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://parahesap.site/gizlilik-politikasi.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://parahesap.site/kullanim-sartlari.html</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.5</priority>
   </url>
 </urlset>

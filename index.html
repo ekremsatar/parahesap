@@ -3,17 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>parahesap.site - Faizsiz Finans, Zekat ve Canlı Finans Portalı</title>
-    <meta name="description" content="Zekat, Fitre, Katılma Hesabı, BIST Katılım Endeksi, Geçmiş Döviz Kurları ve İslami Finans Rehberi.">
+    <title>parahesap.site - Canlı Döviz, Altın ve Faizsiz Finans Hesaplama Portalı</title>
+    <meta name="description" content="Canlı döviz ve altın çevirici, detaylı zekat hesaplama, fitre nisap eşiği, katılım bankası kâr payı ve BIST Katılım rehberi.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://parahesap.site/">
     <meta name="theme-color" content="#0f766e">
-
-    <!-- FAVICON -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text y='.9em' font-size='90' fill='white'>₺</text></svg>">
-    
-    <!-- GOOGLE ADSENSE -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2881789176542881" crossorigin="anonymous"></script>
-
-    <!-- GOOGLE ANALYTICS (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKXWCDPHMF"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -21,317 +17,140 @@
       gtag('js', new Date());
       gtag('config', 'G-GKXWCDPHMF');
     </script>
-
-    <!-- HARİCİ CSS BAĞLANTISI -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
     <header>
         <div class="header-main">
-            <div class="brand-box">
+            <a href="index.html" class="brand-box">
                 <div class="logo-icon">₺</div>
                 <div>
                     <div class="brand-title">parahesap.site</div>
-                    <div class="brand-sub">"Anında hesapla, geleceğini planla"</div>
+                    <div class="brand-sub">Faizsiz Finans, Zekat ve Hesaplama Rehberi</div>
                 </div>
-            </div>
-            <button class="dark-btn" onclick="toggleDarkMode()">🌙</button>
-        </div>
-        <div class="search-row">
-            <input type="text" id="global-search" placeholder="Ara: Zekat, Döviz, Katılım Bankası, Miras..." oninput="aramaYap()">
-            <button onclick="aramaYap()">GİT</button>
+            </a>
+            <button class="dark-btn" onclick="toggleDarkMode()" aria-label="Tema değiştir">🌙</button>
         </div>
     </header>
 
     <div class="container">
-
-        <!-- CANLI BANT -->
         <div class="live-ticker-bar">
             <div class="ticker-inner">
-                <span class="ticker-span">🏆 Gram Altın: <strong id="t-gold">Yükleniyor...</strong></span>
-                <span class="ticker-span">🟡 Çeyrek Altın: <strong id="t-ceyrek">Yükleniyor...</strong></span>
-                <span class="ticker-span">₿ Bitcoin: <strong id="t-btc">3,045,000 TL</strong></span>
-                <span class="ticker-span">📈 BIST 100 Katılım: <strong id="t-bist">10,850 Puan</strong></span>
                 <span class="ticker-span">💵 USD/TRY: <strong id="t-usd">Yükleniyor...</strong></span>
                 <span class="ticker-span">💶 EUR/TRY: <strong id="t-eur">Yükleniyor...</strong></span>
                 <span class="ticker-span">💷 GBP/TRY: <strong id="t-gbp">Yükleniyor...</strong></span>
-                <span class="ticker-span">⚡ Sistem: <strong style="color:#22c55e;">Anlık API Aktif</strong></span>
+                <span class="ticker-span">🏆 Gram Altın (Ref): <strong id="t-gold">3.150,00 TL</strong></span>
+                <span class="ticker-span">🟡 Çeyrek Altın (Ref): <strong id="t-ceyrek">5.150,00 TL</strong></span>
+                <span class="ticker-span">📡 Kaynak: <strong id="t-status">Güncelleniyor...</strong></span>
             </div>
         </div>
 
-        <div class="tabs-nav">
-            <button class="tab-btn active" onclick="switchTab('cevirici', event)">🔄 Canlı Çevirici</button>
-            <button class="tab-btn" onclick="switchTab('gecmis-kur', event)">🕒 Geçmiş Kurlar</button>
-            <button class="tab-btn" onclick="switchTab('zekat', event)">⚖️ Zekat Hesapla</button>
-            <button class="tab-btn" onclick="switchTab('nisap', event)">⚖️ Fitre / Nisap</button>
-            <button class="tab-btn" onclick="switchTab('katilma', event)">📈 Kâr Payı</button>
-            <button class="tab-btn" onclick="switchTab('finansman', event)">🏦 Finansman</button>
-            <button class="tab-btn" onclick="switchTab('katilim-endeks', event)">📈 BIST Katılım Listesi</button>
-            <button class="tab-btn" onclick="switchTab('rehber', event)">📖 Finans Rehberi</button>
-            <button class="tab-btn" onclick="switchTab('sozluk', event)">🔤 Terimler Sözlüğü</button>
-            <a href="blog/index.html" class="tab-btn" style="text-decoration:none; display:inline-flex; align-items:center;">📝 Finans Blogu</a>
-        </div>
+        <nav class="tabs-nav" aria-label="Ana menü">
+            <a href="index.html" class="tab-btn active">🔄 Canlı Çevirici</a>
+            <a href="zekat-hesaplama.html" class="tab-btn">⚖️ Zekat Hesapla</a>
+            <a href="fitre-nisap.html" class="tab-btn">🕌 Fitre / Nisap</a>
+            <a href="kar-payi-hesaplama.html" class="tab-btn">📈 Kâr Payı</a>
+            <a href="murabaha-finansman.html" class="tab-btn">🏦 Finansman</a>
+            <a href="gecmis-kurlar.html" class="tab-btn">🕒 Geçmiş Kurlar</a>
+            <a href="bist-katilim.html" class="tab-btn">📊 BIST Katılım</a>
+            <a href="sozluk.html" class="tab-btn">🔤 Sözlük</a>
+            <a href="blog/index.html" class="tab-btn">📝 Finans Blogu</a>
+        </nav>
 
-        <div class="page-layout">
+        <main>
             
-            <div class="main-content">
-
-                <!-- 1. CANLI ÇEVİRİCİ -->
-                <div id="cevirici" class="main-card active">
-                    <div class="card-header"><h2>⇄ Anlık Canlı Döviz & Altın Dönüştürücü</h2></div>
-                    <div class="info-note">📌 <strong>Açıklama:</strong> Döviz kurları ve altın değerleri anlık piyasa oranlarıyla otomatik olarak hesaplanmaktadır.</div>
-                    <div class="form-group"><label>Miktar</label><input type="number" id="cev-miktar" value="1" oninput="hesaplaCevirici()"></div>
-                    <div class="form-group">
-                        <label>Kaynak Varlık / Para Birimi</label>
-                        <select id="cev-tur" onchange="hesaplaCevirici()">
-                            <option value="ALTIN">Gram Altın (24 Ayar - Canlı)</option>
-                            <option value="CEYREK">Çeyrek Altın (Canlı)</option>
-                            <option value="USD">Amerikan Doları (USD)</option>
-                            <option value="EUR">Euro (EUR)</option>
-                            <option value="GBP">İngiliz Sterlini (GBP)</option>
-                        </select>
-                    </div>
-                    <div class="res-card res-green">
-                        <div class="res-title">ANLIK TÜRK LİRASI KARŞILIĞI</div>
-                        <div class="res-val" id="res-cevirici-val">0,00 TL</div>
-                        <div class="res-sub" id="res-cevirici-sub">Güncel piyasa verisi kullanılıyor</div>
-                    </div>
-                    <div class="seo-content-box" style="margin-top: 15px; font-size: 14px; line-height: 1.6; color: var(--text-muted, #555);">
-                        <p><strong>Canlı Döviz ve Altın Dönüştürücü Hakkında:</strong> Piyasadan anlık olarak çekilen döviz kurları (USD, EUR, GBP) ve altın fiyatları (Gram Altın, Çeyrek Altın) üzerinden saniyeler içinde Türk Lirası karşılığını hesaplayın. Finansal planlamalarınızda en güncel oranları takip etmek yatırım kararlarınızı güvenle almanızı sağlar.</p>
-                    </div>
-                </div>
-
-                <!-- 2. GEÇMİŞ KURLAR -->
-                <div id="gecmis-kur" class="main-card">
-                    <div class="card-header"><h2>🕒 Dönemsel Gösterge Döviz Kurları</h2></div>
-                    <div class="info-note">📌 Seçilen yıl için ortalama gösterge kurları kullanılarak varsayımsal dönüştürme simülasyonu yapılmaktadır.</div>
-                    <div class="form-group"><label>Miktar:</label><input type="number" id="gecmis-miktar" value="1000"></div>
-                    <div class="form-group"><label>Para Birimi:</label><select id="gecmis-birim"><option value="USD">USD - Dolar</option><option value="EUR">EUR - Euro</option></select></div>
-                    <div class="form-group"><label>Referans Yıl:</label><select id="kur-yil"><option value="2026">2026</option><option value="2025">2025</option><option value="2020">2020</option></select></div>
-                    <div class="btn-flex">
-                        <button class="btn-action" onclick="hesaplaGecmisKur()">Hesapla</button>
-                        <button class="btn-reset" onclick="sifirlaGecmisKur()">Sıfırla</button>
-                    </div>
-                    <div id="gecmis-sonuc" class="res-card res-green" style="display:none; margin-top:12px;">
-                        <div class="res-title">DÖNEMSEL GÖSTERGE KARŞILIĞI</div>
-                        <div class="res-val" id="res-gecmis-val">0 TL</div>
-                    </div>
-                    <div class="seo-content-box" style="margin-top: 15px; font-size: 14px; line-height: 1.6; color: var(--text-muted, #555);">
-                        <p><strong>Geçmiş Dönem Kurları ve Simülasyon:</strong> Geçmiş yıllara ait ortalama gösterge kurları ile enflasyon ve kur değişimlerinin varlıklarınız üzerindeki etkisini analiz edin. Farklı yıllar bazında dönemsel kıyaslamalar yaparak finansal okuryazarlığınızı artırın.</p>
-                    </div>
-                </div>
-
-                <!-- 3. ZEKAT HESAPLAMA -->
-                <div id="zekat" class="main-card">
-                    <div class="card-header"><h2>⚖️ Detaylı Zekat Hesaplama Modülü</h2></div>
-                    <div class="info-note">📌 Toplam brüt varlıklarınızdan vadesi gelmiş borçlarınız düşülerek %2.5 zekat matrahı hesaplanır.</div>
-                    <div class="form-group"><label>TL Varlıklarınız:</label><input type="number" id="z-tl" value="0"></div>
-                    <div class="form-group"><label>USD Varlıklarınız:</label><input type="number" id="z-usd" value="0"></div>
-                    <div class="form-group"><label style="color:#b91c1c;">Ödenecek Borçlarınız (TL):</label><input type="number" id="z-borc-tl" value="0"></div>
-                    <div class="btn-flex">
-                        <button class="btn-action" onclick="hesaplaZekatYeni()">Zekat Miktarını Hesapla</button>
-                        <button class="btn-reset" onclick="sifirlaZekat()">Sıfırla</button>
-                    </div>
-                    <div id="zekat-sonuc" class="res-card res-green" style="display:none; margin-top:12px;">
-                        <div class="res-title">NET VARLIK VE HESAPLANAN ZEKAT</div>
-                        <div class="res-val" id="res-zekat">0 TL</div>
-                        <div class="res-sub" id="res-net">Net Matrah: 0 TL</div>
-                    </div>
-                    <div class="seo-content-box" style="margin-top: 15px; font-size: 14px; line-height: 1.6; color: var(--text-muted, #555);">
-                        <p><strong>Detaylı Zekat Hesaplama Rehberi:</strong> Dinen zenginlik ölçüsü olan nisap miktarına ulaşmış mallar üzerinden %2.5 oranında zekat farz kılınmıştır. Nakit, altın, döviz ve ticari varlıklarınızın toplamından vadesi gelen borçlarınızı düşerek net matrahınızı güvenle hesaplayabilirsiniz.</p>
-                    </div>
-                </div>
-
-                <!-- 4. FİTRE / NİSAP -->
-                <div id="nisap" class="main-card">
-                    <div class="card-header"><h2>⚖️ Fitre ve Nisap Eşiği Simülasyonu</h2></div>
-                    <div class="form-group"><label>Gram Altın Referans Fiyatı (TL)</label><input type="number" id="gram-fiyat" value="3150"></div>
-                    <div class="form-group"><label>Kişi Sayısı (Fitre İçin)</label><input type="number" id="kisi-sayisi" value="4"></div>
-                    <button class="btn-action" onclick="hesaplaNisapFitre()">Hesapla</button>
-                    <div id="nisap-sonuc-box" style="display:block; margin-top:12px;">
-                        <div class="res-card res-green" style="margin-bottom:8px;"><div class="res-title">NİSAP EŞİĞİ (80.18 GR)</div><div class="res-val" id="res-nisap-esik">252.567 TL</div></div>
-                        <div class="res-card res-yellow"><div class="res-title">TOPLAM SADAKA-İ FİTİR</div><div class="res-val" id="res-toplam-fitre">720 TL</div></div>
-                    </div>
-                    <div class="seo-content-box" style="margin-top: 15px; font-size: 14px; line-height: 1.6; color: var(--text-muted, #555);">
-                        <p><strong>Nisap Eşiği ve Fitre Nedir?:</strong> Nisap, İslam dininde zekatla yükümlü olmanın asgari zenginlik ölçüsüdür (80.18 gram altın karşılığı). Sadaka-i fitir (fitre) ise ramazan ayında ödenen ve aile bireyi başına hesaplanan mali bir ibadettir.</p>
-                    </div>
-                </div>
-
-                <!-- 5. KÂR PAYI -->
-                <div id="katilma" class="main-card">
-                    <div class="card-header"><h2>📈 Katılma Hesabı Kâr Payı Simülasyonu</h2></div>
-                    <div class="form-group"><label>Anapara (TL):</label><input type="number" id="anapara" value="100000" oninput="hesaplaKarPayi()"></div>
-                    <div class="form-group"><label>Varsayımsal Yıllık Oran (%):</label><input type="number" id="oran" value="35" oninput="hesaplaKarPayi()"></div>
-                    <div class="res-card res-green" style="margin-top:10px;"><div class="res-title">TAHMİNİ NET KÂR GETİRİSİ</div><div class="res-val" id="res-net-kar">2.479,45 TL</div></div>
-                    <div class="seo-content-box" style="margin-top: 15px; font-size: 14px; line-height: 1.6; color: var(--text-muted, #555);">
-                        <p><strong>Katılım Bankacılığı Kâr Payı Mantığı:</strong> Katılma hesapları, faizsiz finans prensiplerine dayanır. Biriken fonlarınız reel sektör projelerinde, ticari ortaklıklarda ve emtia alım-satımında değerlendirilir. Elde edilen kâr veya zarar, oranlar çerçevesinde dönemsel olarak hesaba yansıtılır.</p>
-                    </div>
-                </div>
-
-                <!-- 6. FİNANSMAN -->
-                <div id="finansman" class="main-card">
-                    <div class="card-header"><h2>🏦 Katılım Finansmanı Taksit Simülasyonu (Murabaha)</h2></div>
-                    <div class="form-group"><label>Finansman Tutarı (TL):</label><input type="number" id="finansman-tutar" value="500000"></div>
-                    <div class="form-group"><label>Vade (Ay):</label><input type="number" id="finansman-vade" value="12"></div>
-                    <button class="btn-action" onclick="hesaplaFinansman()">Örnek Taksit Hesapla</button>
-                    <div id="finansman-sonuc" class="res-card res-blue" style="display:none; margin-top:10px;"><div class="res-title">ÖRNEK AYLIK TAKSİT TUTARI</div><div class="res-val" id="res-taksit">0 TL</div></div>
-                    <div class="seo-content-box" style="margin-top: 15px; font-size: 14px; line-height: 1.6; color: var(--text-muted, #555);">
-                        <p><strong>Murabaha (Katılım Finansmanı) Nedir?:</strong> Katılım bankalarının malı peşin alıp üzerine kâr ekleyerek vadeli olarak müşteriye satması esasına dayanan faizsiz finansman modelidir. Konut, taşıt veya ihtiyaç finansmanında yaygın olarak kullanılır.</p>
-                    </div>
-                </div>
-
-                <!-- 7. BIST KATILIM (12 ŞİRKET) -->
-                <div id="katilim-endeks" class="main-card">
-                    <div class="card-header"><h2>📈 BIST Katılım Endeksi Şirket Takip Listesi</h2></div>
-                    <div class="info-note">ℹ️ Borsa İstanbul katılım endekslerinde yer alan öne çıkan şirketlerin gösterge takip listesi.</div>
-                    <div class="form-group"><input type="text" id="bist-input-filter" placeholder="Hisse Kodu veya Şirket Adı Ara..." oninput="filtreleBistSirketler()"></div>
-                    <div class="bist-grid" id="bist-sirket-container">
-                        <div class="bist-card-item"><div><div class="bist-code">THYAO</div><div class="bist-name">Türk Hava Yolları</div><div class="bist-price">312.50 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">ASELS</div><div class="bist-name">Aselsan Elektronik</div><div class="bist-price">74.20 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">EREGL</div><div class="bist-name">Ereğli Demir Çelik</div><div class="bist-price">48.90 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">BIMAS</div><div class="bist-name">BİM Mağazalar</div><div class="bist-price">520.00 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">SISE</div><div class="bist-name">Şişecam</div><div class="bist-price">51.10 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">KONTR</div><div class="bist-name">Kontrolmatik</div><div class="bist-price">64.30 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">TUPRS</div><div class="bist-name">TÜPRAŞ</div><div class="bist-price">168.40 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">KCHOL</div><div class="bist-name">Koç Holding</div><div class="bist-price">214.00 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">EKGYO</div><div class="bist-name">Emlak Konut GYO</div><div class="bist-price">11.80 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">ASTOR</div><div class="bist-name">Astor Enerji</div><div class="bist-price">98.50 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">SASA</div><div class="bist-name">SASA Polyester</div><div class="bist-price">4.20 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                        <div class="bist-card-item"><div><div class="bist-code">ALARK</div><div class="bist-name">Alarko Holding</div><div class="bist-price">108.60 TL</div></div><div style="text-align:right;"><span class="bist-tag">Katılım</span></div></div>
-                    </div>
-                </div>
-
-                <!-- 8. REHBER -->
-                <div id="rehber" class="main-card">
-                    <div class="card-header"><h2>📖 Faizsiz Finans ve Katılım Bankacılığı Rehberi</h2></div>
-                    <div class="article-card">
-                        <div class="article-tag">ZEKAT FIKHI</div>
-                        <div class="article-title">Ziynet Altınlarının Zekatı Nasıl Hesaplanır?</div>
-                        <div class="article-desc">Hanefi mezhebine göre kullanım amacı ne olursa olsun 80.18 gramı aşan tüm altın ziynetler zekata tabidir. Şafii mezhebinde ise örfe uygun zinetler muaftır.</div>
-                    </div>
-                    <div class="article-card">
-                        <div class="article-tag">KATILIM BANKACILIĞI</div>
-                        <div class="article-title">Katılma Hesapları ile Mevduat Hesabı Arasındaki Temel Farklar</div>
-                        <div class="article-desc">Katılım bankacılığında faizsizlik prensibi esastır. Yatırılan paralar reel ticari projelerde ve emtia alım-satımında değerlendirilir.</div>
-                    </div>
-                    <div class="article-card">
-                        <div class="article-tag">ENFLASYON & YATIRIM</div>
-                        <div class="article-title">Enflasyonist Ortamda Paranın Değerini Koruma Yolları</div>
-                        <div class="article-desc">Fiziki altın, gümüş, gayrimenkul katılım fonları ve BIST Katılım Endeksi önde gelen araçlardır.</div>
-                    </div>
-                    <div class="article-card">
-                        <div class="article-tag">TİCARET FIKHI</div>
-                        <div class="article-title">Murabaha Finansmanı Nedir ve Nasıl İşler?</div>
-                        <div class="article-desc">Katılım bankasının malı peşin alıp üzerine kâr ekleyerek vadeli satması işlemidir.</div>
-                    </div>
-                    <div class="article-card">
-                        <div class="article-tag">YATIRIM ENSTRÜMANLARI</div>
-                        <div class="article-title">Sukuk (Kira Sertifikası) Nedir? Bono ve Tahvilden Farkı</div>
-                        <div class="article-desc">Geleneksel tahviller borca dayalıyken, sukuk gerçek bir varlığın mülkiyetine ortaklık sağlar.</div>
-                    </div>
-                    <div class="article-card">
-                        <div class="article-tag">ORTAKLIK MODELLERİ</div>
-                        <div class="article-title">Mudaraba ve Müşareke Ortaklık Modelinin Detayları</div>
-                        <div class="article-desc">Mudaraba sermaye-emek ortaklığıyken, müşareke tam ortaklık modelidir.</div>
-                    </div>
-                </div>
-
-                <!-- 9. SÖZLÜK -->
-                <div id="sozluk" class="main-card">
-                    <div class="card-header"><h2>🔤 Katılım Finans ve İslami İktisat Terimleri Sözlüğü</h2></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">1. Murabaha</div><div class="article-desc">Maliyet bedeli üzerine kâr eklenerek vadeli mal satışıdır.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">2. Mudaraba</div><div class="article-desc">Sermaye ve emek ortaklığı modelidir.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">3. Müşareke</div><div class="article-desc">Ortakların sermaye ve emek birliğiyle kâr-zarar ortaklığıdır.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">4. Sukuk</div><div class="article-desc">Varlığa dayalı faizsiz kira sertifikalarıdır.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">5. İcare</div><div class="article-desc">Finansal kiralama (leasing) sözleşmesidir.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">6. Teverruk</div><div class="article-desc">Nakit elde etmek için malın vadeli alınıp peşin satılmasıdır.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">7. Tekafül</div><div class="article-desc">Karşılıklı yardımlaşmaya dayalı faizsiz sigortacılıktır.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">8. Selem</div><div class="article-desc">Bedeli peşin ödenip vadeli teslim alınan mal satışıdır.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">9. Karz-ı Hasen</div><div class="article-desc">Faizsiz ve tamamen iyilik amaçlı verilen borçtur.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">10. Nisap</div><div class="article-desc">Dinen zenginlik ölçüsü olan 80.18 gram altın karşılığıdır.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">11. Riba</div><div class="article-desc">İslam'da kesin olarak haram kılınan faizdir.</div></div>
-                    <div class="article-card"><div class="article-title" style="color:var(--primary);">12. İstısna</div><div class="article-desc">İmalat ve eser sözleşmesine dayalı finansman modelidir.</div></div>
-                </div>
-
-                <!-- ÖNE ÇIKAN BLOG MAKALELERİ (GOOGLE BOTLARI VE ZİYARETÇİLER İÇİN DOĞRUDAN BAĞLANTILAR) -->
-                <div class="catalog-box" style="margin-bottom: 20px;">
-                    <div class="catalog-head">📝 Finans & Ekonomi Blog Yazılarımız</div>
-                    <div class="cat-group-title">POPÜLER REHBERLER VE ANALİZLER</div>
-                    <ul class="cat-list">
-                        <li>• <a href="blog/50-30-20-butce-kurali.html">50/30/20 Bütçe Kuralı Nedir ve Nasıl Uygulanır?</a></li>
-                        <li>• <a href="blog/enflasyona-karsi-parayi-koruma.html">Enflasyona Karşı Parayı Koruma Yolları</a></li>
-                        <li>• <a href="blog/basit-faiz-bilesik-faiz-farki.html">Basit Getiri ile Bileşik Getiri Arasındaki Farklar</a></li>
-                        <li>• <a href="blog/kira-artis-orani-nasil-hesaplanir.html">Kira Artış Oranı Nasıl Hesaplanır?</a></li>
-                        <li>• <a href="blog/kredi-notu-nasil-yukseltilir.html">Kredi Notu Nasıl Yükseltilir? Adım Adım Rehber</a></li>
-                        <li>• <a href="blog/kredi-karti-borcu-kapatma.html">Kredi Kartı Borcu Kapatma Stratejileri</a></li>
-                        <li>• <a href="blog/temettü-nedir-nasil-alinir.html">Temettü Nedir, Nasıl Alınır? Yatırım Rehberi</a></li>
-                        <li>• <a href="blog/varlik-fonu-nedir.html">Türkiye Varlık Fonu Nedir ve Nasıl Çalışır?</a></li>
-                        <li>• <a href="blog/index.html"><strong>Tüm Blog Yazılarını Görüntüle →</strong></a></li>
-                    </ul>
-                </div>
-
-                <!-- KATALOG -->
-                <div class="catalog-box">
-                    <div class="catalog-head">📚 Tüm Hesaplama Araçları Kataloğu</div>
-                    <div class="cat-group-title">1. ANA FİNANS VE TİCARİ ARAÇLAR</div>
-                    <ul class="cat-list">
-                        <li>• <a href="#" onclick="switchTab('cevirici', null)">Canlı Döviz ve Altın Çevirici</a></li>
-                        <li>• <a href="#" onclick="switchTab('gecmis-kur', null)">Geçmiş Dönem Kurları Hesapla</a></li>
-                        <li>• <a href="#" onclick="switchTab('katilma', null)">Katılma Hesabı Kâr Payı Simülasyonu</a></li>
-                        <li>• <a href="tum-hesaplamalar.html">Tüm Hesaplama Araçları Sayfası</a></li>
-                    </ul>
-                    <div class="cat-group-title">2. DİNİ VE SOSYAL HAKLAR</div>
-                    <ul class="cat-list">
-                        <li>• <a href="#" onclick="switchTab('zekat', null)">Detaylı Zekat Hesaplama Modülü</a></li>
-                        <li>• <a href="#" onclick="switchTab('nisap', null)">Fitre, Fidye ve Nisap Eşiği</a></li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <!-- SIDEBAR -->
-            <div class="sidebar">
-                <div class="sidebar-card">
-                    <div class="sidebar-title">⚡ Hızlı Erişim Kataloğu</div>
-                    <a href="#" class="side-link" onclick="switchTab('zekat', null)">🔹 Zekat Hesaplama Modülü</a>
-                    <a href="#" class="side-link" onclick="switchTab('nisap', null)">🔹 Fitre & Nisap Eşiği</a>
-                    <a href="#" class="side-link" onclick="switchTab('katilma', null)">🔹 Katılma Hesabı Kâr Payı</a>
-                    <a href="#" class="side-link" onclick="switchTab('katilim-endeks', null)">🔹 BIST Katılım Endeksi</a>
-                    <a href="#" class="side-link" onclick="switchTab('rehber', null)">🔹 Finans Rehberi</a>
-                    <a href="#" class="side-link" onclick="switchTab('sozluk', null)">🔹 Terimler Sözlüğü</a>
-                    <a href="blog/index.html" class="side-link">📝 Finans Blogu (Tüm Yazılar)</a>
-                    <a href="tum-hesaplamalar.html" class="side-link">🧮 Tüm Hesaplamalar</a>
-                </div>
-
-                <div class="sidebar-card">
-                    <div class="sidebar-title">⚖️ Kurumsal ve Yasal</div>
-                    <a href="hakkimizda.html" class="side-link">📄 Hakkımızda & İlkelerimiz</a>
-                    <a href="gizlilik-politikasi.html" class="side-link">📄 Gizlilik Politikası (KVKK)</a>
-                    <a href="kullanim-sartlari.html" class="side-link">📄 Kullanım Şartları</a>
-                    <a href="iletisim.html" class="side-link">📄 İletişim Formu</a>
-                </div>
-            </div>
-
+<div class="main-card">
+    <div class="card-header"><h1>⇄ Canlı Döviz ve Altın Dönüştürücü</h1></div>
+    <div class="info-note">📌 Döviz kurları açık döviz piyasası verisinden çekilir; altın değerleri referans piyasa ortalamasına göre hesaplanır ve yalnızca bilgilendirme amaçlıdır.</div>
+    <div class="form-grid">
+        <div class="form-group"><label for="cev-miktar">Miktar</label><input type="number" id="cev-miktar" value="1" oninput="hesaplaCevirici()"></div>
+        <div class="form-group">
+            <label for="cev-tur">Varlık / Para Birimi</label>
+            <select id="cev-tur" onchange="hesaplaCevirici()">
+                <option value="USD">Amerikan Doları (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="GBP">İngiliz Sterlini (GBP)</option>
+                <option value="ALTIN">Gram Altın (24 Ayar Referans)</option>
+                <option value="CEYREK">Çeyrek Altın (Referans)</option>
+            </select>
         </div>
+    </div>
+    <div class="res-card res-green">
+        <div class="res-title">TÜRK LİRASI KARŞILIĞI</div>
+        <div class="res-val" id="res-cevirici-val">0,00 TL</div>
+        <div class="res-sub" id="res-cevirici-sub">Güncel piyasa verisi yükleniyor...</div>
+    </div>
+</div>
 
+<div class="main-card">
+    <div class="card-header"><h2>🧰 Tüm Hesaplama Araçları ve Rehberler</h2></div>
+    <div class="tools-grid">
+        <a href="zekat-hesaplama.html" class="tool-link-card">
+            <h3>⚖️ Detaylı Zekat Hesaplama</h3>
+            <p>TL, döviz, altın varlıklarınızdan borçlarınızı düşerek nisap kontrolü ve %2.5 zekat tutarını hesaplayın.</p>
+        </a>
+        <a href="fitre-nisap.html" class="tool-link-card">
+            <h3>🕌 Fitre ve Nisap Hesaplama</h3>
+            <p>80.18 gram altın üzerinden güncel nisap eşiğini ve hane halkı toplam fitre tutarını görün.</p>
+        </a>
+        <a href="kar-payi-hesaplama.html" class="tool-link-card">
+            <h3>📈 Katılma Hesabı Kâr Payı</h3>
+            <p>Katılım bankalarında anapara, vade ve stopaj oranına göre tahmini net kâr payı getirisini simüle edin.</p>
+        </a>
+        <a href="murabaha-finansman.html" class="tool-link-card">
+            <h3>🏦 Murabaha Finansman Taksiti</h3>
+            <p>Konut, taşıt veya ihtiyaç finansmanında aylık taksit ve toplam geri ödeme tablosunu hesaplayın.</p>
+        </a>
+        <a href="gecmis-kurlar.html" class="tool-link-card">
+            <h3>🕒 Geçmiş Yıl Döviz Kurları</h3>
+            <p>2020–2026 arası yıllık ortalama gösterge USD ve EUR kurlarıyla dönemsel değer kıyaslaması yapın.</p>
+        </a>
+        <a href="bist-katilim.html" class="tool-link-card">
+            <h3>📊 BIST Katılım Endeksi Rehberi</h3>
+            <p>Katılım endeksine giriş kriterlerini, sektör yapısını ve öne çıkan şirketleri inceleyin.</p>
+        </a>
+    </div>
+</div>
+
+<div class="main-card guide-section">
+    <h2>Faizsiz Finans ve Bütçe Planlaması Neden Önemlidir?</h2>
+    <p>Günümüzde bireysel birikimlerin enflasyon karşısında korunması kadar, bu birikimlerin etik ve inanç ilkelerine uygun şekilde yönetilmesi de büyük önem taşır. <strong>parahesap.site</strong>, hem geleneksel döviz ve altın çevirici ihtiyaçlarını karşılamak hem de zekat, fitre, katılma hesabı ve murabaha finansmanı gibi faizsiz finans araçlarını tek bir çatı altında anlaşılır rehberlerle sunmak amacıyla hazırlanmıştır.</p>
+    <h3>Sitedeki Araçlardan Nasıl Yararlanabilirsiniz?</h3>
+    <p>Birikimlerinizi planlarken yalnızca anlık kur bilgisini görmek çoğu zaman yeterli olmaz. Örneğin elinizdeki döviz ve altın varlıklarının toplam TL karşılığını hesapladıktan sonra, bu varlıkların dini açıdan nisap sınırına ulaşıp ulaşmadığını <a href="zekat-hesaplama.html">Zekat Hesaplama</a> sayfasından kontrol edebilirsiniz. Benzer şekilde katılım bankacılığı ürünlerini değerlendirirken kâr payı hesaplamaları ile mevduat mantığı arasındaki temel farkları <a href="blog/index.html">Finans Blogu</a> yazılarımızdan inceleyebilirsiniz.</p>
+    <h3>Doğru Finansal Kararlar İçin Temel İlkeler</h3>
+    <ul>
+        <li><strong>Net Varlık Takibi:</strong> Brüt birikimlerinizi kısa vadeli borçlarınızdan ayırarak gerçek net varlık durumunuzu görün.</li>
+        <li><strong>Reel Getiri Odaklılık:</strong> Nominal oranlar yerine stopaj sonrası net getiriyi ve enflasyon karşısındaki alım gücünü kıyaslayın.</li>
+        <li><strong>Kriter Bilinci:</strong> Katılım finansmanı veya BIST Katılım hisseleri seçerken yalnızca isme değil, güncel finansal oran kriterlerine dikkat edin.</li>
+    </ul>
+    <div class="faq-item">
+        <h3>Bu sitedeki kurlar banka alış-satış kurlarıyla aynı mıdır?</h3>
+        <p>Hayır. Ekranda görülen döviz değerleri açık piyasa referans kurlarıdır. Bankalar, döviz büroları ve kuyumcular kendi makas aralıklarını uyguladığı için işlem anında farklılık olabilir.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Hesaplama sonuçları kaydediliyor mu?</h3>
+        <p>Hayır. Tüm hesaplamalar doğrudan tarayıcınızda (istemci tarafında) çalışır; girdiğiniz tutarlar veya varlık bilgileri sunucularımıza kaydedilmez.</p>
+    </div>
+</div>
+
+        </main>
     </div>
 
     <footer>
-        <p><strong>parahesap.site - Faizsiz Finans ve Canlı Finans Portalı</strong></p>
-        <p style="margin-top:4px;">Veriler anlık API servisleriyle sağlanmaktadır, yatırım tavsiyesi değildir.</p>
-        <p style="margin-top:10px;">
-            <a href="blog/index.html">Blog</a> • 
-            <a href="tum-hesaplamalar.html">Tüm Hesaplamalar</a> • 
-            <a href="gizlilik-politikasi.html">Gizlilik Politikası</a> • 
-            <a href="kullanim-sartlari.html">Kullanım Şartları</a> • 
-            <a href="hakkimizda.html">Hakkımızda</a> • 
-            <a href="iletisim.html">İletişim</a>
-        </p>
-        <p style="margin-top:10px;">&copy; 2026 parahesap.site - Tüm Hakları Saklıdır.</p>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="hakkimizda.html">Hakkımızda</a>
+                <a href="iletisim.html">İletişim</a>
+                <a href="gizlilik-politikasi.html">Gizlilik Politikası</a>
+                <a href="kullanim-sartlari.html">Kullanım Şartları</a>
+                <a href="blog/index.html">Finans Blogu</a>
+            </div>
+            <div class="disclaimer-box">
+                <strong>Bilgilendirme ve Sorumluluk Reddi:</strong> parahesap.site üzerinde sunulan tüm hesaplama araçları, döviz/altın simülasyonları ve rehber içerikleri yalnızca genel bilgilendirme amaçlıdır. Yatırım tavsiyesi veya resmi dini fetva niteliği taşımaz; kesin mali ve fıkhi kararlarınız için yetkili kurumlara danışınız.
+            </div>
+            <div>© 2026 parahesap.site — Tüm hakları saklıdır.</div>
+        </div>
     </footer>
-
-    <!-- HARİCİ JS BAĞLANTISI -->
-    <script src="js/script.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>

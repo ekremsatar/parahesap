@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geçmiş Yıl Döviz Kurları Simülasyonu (2020-2026) | parahesap.site</title>
+    <meta name="description" content="2020-2026 yılları arası ortalama gösterge USD ve EUR kurları ile dönemsel TL karşılığı hesaplama ve analiz rehberi.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://parahesap.site/gecmis-kurlar.html">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text y='.9em' font-size='90' fill='white'>₺</text></svg>">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2881789176542881" crossorigin="anonymous"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKXWCDPHMF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GKXWCDPHMF');
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-main">
+            <a href="index.html" class="brand-box">
+                <div class="logo-icon">₺</div>
+                <div>
+                    <div class="brand-title">parahesap.site</div>
+                    <div class="brand-sub">Faizsiz Finans, Zekat ve Hesaplama Rehberi</div>
+                </div>
+            </a>
+            <button class="dark-btn" onclick="toggleDarkMode()" aria-label="Tema değiştir">🌙</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="live-ticker-bar">
+            <div class="ticker-inner">
+                <span class="ticker-span">💵 USD/TRY: <strong id="t-usd">Yükleniyor...</strong></span>
+                <span class="ticker-span">💶 EUR/TRY: <strong id="t-eur">Yükleniyor...</strong></span>
+                <span class="ticker-span">💷 GBP/TRY: <strong id="t-gbp">Yükleniyor...</strong></span>
+                <span class="ticker-span">🏆 Gram Altın (Ref): <strong id="t-gold">3.150,00 TL</strong></span>
+                <span class="ticker-span">🟡 Çeyrek Altın (Ref): <strong id="t-ceyrek">5.150,00 TL</strong></span>
+                <span class="ticker-span">📡 Kaynak: <strong id="t-status">Güncelleniyor...</strong></span>
+            </div>
+        </div>
+
+        <nav class="tabs-nav" aria-label="Ana menü">
+            <a href="index.html" class="tab-btn">🔄 Canlı Çevirici</a>
+            <a href="zekat-hesaplama.html" class="tab-btn">⚖️ Zekat Hesapla</a>
+            <a href="fitre-nisap.html" class="tab-btn">🕌 Fitre / Nisap</a>
+            <a href="kar-payi-hesaplama.html" class="tab-btn">📈 Kâr Payı</a>
+            <a href="murabaha-finansman.html" class="tab-btn">🏦 Finansman</a>
+            <a href="gecmis-kurlar.html" class="tab-btn active">🕒 Geçmiş Kurlar</a>
+            <a href="bist-katilim.html" class="tab-btn">📊 BIST Katılım</a>
+            <a href="sozluk.html" class="tab-btn">🔤 Sözlük</a>
+            <a href="blog/index.html" class="tab-btn">📝 Finans Blogu</a>
+        </nav>
+
+        <main>
+            
+<div class="main-card">
+    <div class="card-header"><h1>🕒 Dönemsel Gösterge Döviz Kurları Simülasyonu</h1></div>
+    <div class="info-note">📌 Seçilen yıl için yıllık ortalama gösterge kurları kullanılarak tarihsel TL karşılığı simülasyonu yapılmaktadır.</div>
+    <div class="form-grid">
+        <div class="form-group"><label for="gecmis-miktar">Miktar</label><input type="number" id="gecmis-miktar" value="1000"></div>
+        <div class="form-group"><label for="gecmis-birim">Para Birimi</label><select id="gecmis-birim"><option value="USD">USD - Amerikan Doları</option><option value="EUR">EUR - Euro</option></select></div>
+        <div class="form-group">
+            <label for="kur-yil">Referans Yıl</label>
+            <select id="kur-yil">
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+            </select>
+        </div>
+    </div>
+    <div class="btn-flex">
+        <button class="btn-action" onclick="hesaplaGecmisKur()">Hesapla</button>
+        <button class="btn-reset" onclick="sifirlaGecmisKur()">Sıfırla</button>
+    </div>
+    <div id="gecmis-sonuc" class="res-card res-green" style="display:none;">
+        <div class="res-title">DÖNEMSEL GÖSTERGE KARŞILIĞI</div>
+        <div class="res-val" id="res-gecmis-val">0,00 TL</div>
+        <div class="res-sub" id="res-gecmis-sub"></div>
+    </div>
+</div>
+
+<div class="main-card guide-section">
+    <h2>Tarihsel Kur Kıyaslaması Neden Önemlidir?</h2>
+    <p>Geçmiş yıllara ait döviz kuru verilerini incelemek, özellikle uzun vadeli birikim performansını ve enflasyon karşısındaki değer kaybını anlamak açısından yol göstericidir. Bir yatırımın yalnızca TL bazında artmış olması her zaman reel kazanç anlamına gelmez.</p>
+    <h3>Dönemsel Analizde Dikkat Edilmesi Gerekenler</h3>
+    <ul>
+        <li><strong>Yıllık Ortalama vs. Günlük Kur:</strong> Yıllık ortalama kurlar genel eğilimi gösterir; yıl içi sert dalgalanmalarda ay bazlı bakmak daha sağlıklıdır.</li>
+        <li><strong>Enflasyon Etkisi:</strong> Döviz bazlı kıyaslamanın yanında TÜFE ve yurt dışı enflasyon oranlarını da hesaba katmak gerçek alım gücünü görmenizi sağlar.</li>
+    </ul>
+</div>
+
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="hakkimizda.html">Hakkımızda</a>
+                <a href="iletisim.html">İletişim</a>
+                <a href="gizlilik-politikasi.html">Gizlilik Politikası</a>
+                <a href="kullanim-sartlari.html">Kullanım Şartları</a>
+                <a href="blog/index.html">Finans Blogu</a>
+            </div>
+            <div class="disclaimer-box">
+                <strong>Bilgilendirme ve Sorumluluk Reddi:</strong> parahesap.site üzerinde sunulan tüm hesaplama araçları, döviz/altın simülasyonları ve rehber içerikleri yalnızca genel bilgilendirme amaçlıdır. Yatırım tavsiyesi veya resmi dini fetva niteliği taşımaz; kesin mali ve fıkhi kararlarınız için yetkili kurumlara danışınız.
+            </div>
+            <div>© 2026 parahesap.site — Tüm hakları saklıdır.</div>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+</html>
