@@ -17,7 +17,7 @@
       gtag('js', new Date());
       gtag('config', 'G-GKXWCDPHMF');
     </script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261214">
 </head>
 <body>
     <header>
@@ -26,7 +26,7 @@
                 <div class="logo-icon">₺</div>
                 <div>
                     <div class="brand-title">parahesap.site</div>
-                    <div class="brand-sub">Faizsiz Finans, Zekat ve Hesaplama Rehberi</div>
+                    <div class="brand-sub">Faizsiz Finans, Zekat ve Canlı Hesaplama Portalı</div>
                 </div>
             </a>
             <button class="dark-btn" onclick="toggleDarkMode()" aria-label="Tema değiştir">🌙</button>
@@ -36,12 +36,12 @@
     <div class="container">
         <div class="live-ticker-bar">
             <div class="ticker-inner">
-                <span class="ticker-span">💵 USD/TRY: <strong id="t-usd">Yükleniyor...</strong></span>
-                <span class="ticker-span">💶 EUR/TRY: <strong id="t-eur">Yükleniyor...</strong></span>
-                <span class="ticker-span">💷 GBP/TRY: <strong id="t-gbp">Yükleniyor...</strong></span>
-                <span class="ticker-span">🏆 Gram Altın (Ref): <strong id="t-gold">3.150,00 TL</strong></span>
-                <span class="ticker-span">🟡 Çeyrek Altın (Ref): <strong id="t-ceyrek">5.150,00 TL</strong></span>
-                <span class="ticker-span">📡 Kaynak: <strong id="t-status">Güncelleniyor...</strong></span>
+                <span class="ticker-span">💵 USD/TRY: <strong id="t-usd">35.20 TL</strong></span>
+                <span class="ticker-span">💶 EUR/TRY: <strong id="t-eur">37.10 TL</strong></span>
+                <span class="ticker-span">💷 GBP/TRY: <strong id="t-gbp">44.50 TL</strong></span>
+                <span class="ticker-span">🏆 Gram Altın: <strong id="t-gold">3.150,00 TL</strong></span>
+                <span class="ticker-span">🟡 Çeyrek Altın: <strong id="t-ceyrek">5.150,00 TL</strong></span>
+                <span class="ticker-span">📡 Durum: <strong id="t-status">Güncelleniyor...</strong></span>
             </div>
         </div>
 
@@ -59,9 +59,42 @@
 
         <main>
             
-<div class="main-card">
-    <div class="card-header"><h1>⇄ Canlı Döviz ve Altın Dönüştürücü</h1></div>
-    <div class="info-note">📌 Döviz kurları açık döviz piyasası verisinden çekilir; altın değerleri referans piyasa ortalamasına göre hesaplanır ve yalnızca bilgilendirme amaçlıdır.</div>
+<div class="hero-banner">
+    <h1>Faizsiz Finans, Zekat ve Canlı Piyasa Hesaplama Portalı</h1>
+    <p>Anlık döviz ve altın kurlarını takip edin; zekat, fitre, katılım bankası kâr payı ve murabaha finansman taksitlerinizi saniyeler içinde hesaplayın.</p>
+</div>
+
+<div class="market-cards">
+    <div class="market-card">
+        <div class="market-label">💵 Amerikan Doları</div>
+        <div class="market-value" id="m-usd">35.20 TL</div>
+        <div class="market-sub">USD / TRY</div>
+    </div>
+    <div class="market-card">
+        <div class="market-label">💶 Euro</div>
+        <div class="market-value" id="m-eur">37.10 TL</div>
+        <div class="market-sub">EUR / TRY</div>
+    </div>
+    <div class="market-card">
+        <div class="market-label">💷 İngiliz Sterlini</div>
+        <div class="market-value" id="m-gbp">44.50 TL</div>
+        <div class="market-sub">GBP / TRY</div>
+    </div>
+    <div class="market-card">
+        <div class="market-label">🏆 Gram Altın (24 Ayar)</div>
+        <div class="market-value" id="m-gold">3.150,00 TL</div>
+        <div class="market-sub">Ons/USD bazlı canlı</div>
+    </div>
+    <div class="market-card">
+        <div class="market-label">🟡 Çeyrek Altın</div>
+        <div class="market-value" id="m-ceyrek">5.150,00 TL</div>
+        <div class="market-sub">Referans piyasa</div>
+    </div>
+</div>
+
+<div class="page-card">
+    <div class="card-header"><h2>⇄ Anlık Döviz ve Altın Dönüştürücü</h2></div>
+    <div class="info-note">📌 Kurlar açık piyasa API'sinden otomatik çekilir; altın fiyatı uluslararası ons ve USD/TRY paritesi üzerinden hesaplanır.</div>
     <div class="form-grid">
         <div class="form-group"><label for="cev-miktar">Miktar</label><input type="number" id="cev-miktar" value="1" oninput="hesaplaCevirici()"></div>
         <div class="form-group">
@@ -70,58 +103,74 @@
                 <option value="USD">Amerikan Doları (USD)</option>
                 <option value="EUR">Euro (EUR)</option>
                 <option value="GBP">İngiliz Sterlini (GBP)</option>
-                <option value="ALTIN">Gram Altın (24 Ayar Referans)</option>
-                <option value="CEYREK">Çeyrek Altın (Referans)</option>
+                <option value="ALTIN">Gram Altın (24 Ayar)</option>
+                <option value="CEYREK">Çeyrek Altın</option>
             </select>
         </div>
     </div>
     <div class="res-card res-green">
         <div class="res-title">TÜRK LİRASI KARŞILIĞI</div>
         <div class="res-val" id="res-cevirici-val">0,00 TL</div>
-        <div class="res-sub" id="res-cevirici-sub">Güncel piyasa verisi yükleniyor...</div>
+        <div class="res-sub" id="res-cevirici-sub">Hesaplanıyor...</div>
     </div>
 </div>
 
-<div class="main-card">
-    <div class="card-header"><h2>🧰 Tüm Hesaplama Araçları ve Rehberler</h2></div>
+<div class="page-card">
+    <div class="card-header"><h2>🧰 Hesaplama Araçları</h2></div>
     <div class="tools-grid">
         <a href="zekat-hesaplama.html" class="tool-link-card">
-            <h3>⚖️ Detaylı Zekat Hesaplama</h3>
-            <p>TL, döviz, altın varlıklarınızdan borçlarınızı düşerek nisap kontrolü ve %2.5 zekat tutarını hesaplayın.</p>
+            <div><span class="tool-badge">İbadet &amp; Mali</span><h3>⚖️ Detaylı Zekat Hesaplama</h3><p>TL, döviz ve altın varlıklarınızdan borçlarınızı düşerek nisap kontrolü ve %2,5 zekat tutarını hesaplayın.</p></div>
+            <span class="tool-cta">Aracı Aç →</span>
         </a>
         <a href="fitre-nisap.html" class="tool-link-card">
-            <h3>🕌 Fitre ve Nisap Hesaplama</h3>
-            <p>80.18 gram altın üzerinden güncel nisap eşiğini ve hane halkı toplam fitre tutarını görün.</p>
+            <div><span class="tool-badge">Nisap Eşiği</span><h3>🕌 Fitre ve Nisap Hesaplama</h3><p>80.18 gram altın üzerinden güncel nisap sınırını ve aile bireyi başına toplam fitre tutarını görün.</p></div>
+            <span class="tool-cta">Aracı Aç →</span>
         </a>
         <a href="kar-payi-hesaplama.html" class="tool-link-card">
-            <h3>📈 Katılma Hesabı Kâr Payı</h3>
-            <p>Katılım bankalarında anapara, vade ve stopaj oranına göre tahmini net kâr payı getirisini simüle edin.</p>
+            <div><span class="tool-badge">Katılım Bankası</span><h3>📈 Katılma Hesabı Kâr Payı</h3><p>Anapara, vade günü ve stopaj oranına göre tahmini net kâr payı getirisini simüle edin.</p></div>
+            <span class="tool-cta">Aracı Aç →</span>
         </a>
         <a href="murabaha-finansman.html" class="tool-link-card">
-            <h3>🏦 Murabaha Finansman Taksiti</h3>
-            <p>Konut, taşıt veya ihtiyaç finansmanında aylık taksit ve toplam geri ödeme tablosunu hesaplayın.</p>
+            <div><span class="tool-badge">Finansman</span><h3>🏦 Murabaha Taksit Hesaplama</h3><p>Konut, taşıt veya ihtiyaç finansmanında aylık taksit ve toplam geri ödeme tutarını hesaplayın.</p></div>
+            <span class="tool-cta">Aracı Aç →</span>
         </a>
         <a href="gecmis-kurlar.html" class="tool-link-card">
-            <h3>🕒 Geçmiş Yıl Döviz Kurları</h3>
-            <p>2020–2026 arası yıllık ortalama gösterge USD ve EUR kurlarıyla dönemsel değer kıyaslaması yapın.</p>
+            <div><span class="tool-badge">Analiz</span><h3>🕒 Geçmiş Yıl Döviz Kurları</h3><p>2020–2026 yılları arası ortalama gösterge USD ve EUR kurlarıyla dönemsel değer kıyaslaması yapın.</p></div>
+            <span class="tool-cta">Aracı Aç →</span>
         </a>
         <a href="bist-katilim.html" class="tool-link-card">
-            <h3>📊 BIST Katılım Endeksi Rehberi</h3>
-            <p>Katılım endeksine giriş kriterlerini, sektör yapısını ve öne çıkan şirketleri inceleyin.</p>
+            <div><span class="tool-badge">Borsa</span><h3>📊 BIST Katılım Endeksi Rehberi</h3><p>Katılım endeksi seçim kriterlerini (%33 borç, %5 gelir sınırı) ve sektör şirketlerini inceleyin.</p></div>
+            <span class="tool-cta">Rehberi Aç →</span>
         </a>
     </div>
 </div>
 
-<div class="main-card guide-section">
+<div class="page-card">
+    <div class="card-header"><h2>📝 Öne Çıkan Finans &amp; Zekat Rehberleri</h2></div>
+    <div class="tools-grid">
+        <a href="blog/ziynet-altin-zekati.html" class="tool-link-card">
+            <div><span class="tool-badge">Zekat Fıkhı</span><h3>Ziynet Altınlarının Zekatı Nasıl Hesaplanır?</h3><p>Hanefi ve Şafii mezheplerine göre bilezik ve takıların zekat hükmü ile 22 ayar hesaplama örneği.</p></div>
+            <span class="tool-cta">Yazıyı Oku →</span>
+        </a>
+        <a href="blog/katilma-hesabi-mevduat-farki.html" class="tool-link-card">
+            <div><span class="tool-badge">Katılım Bankacılığı</span><h3>Katılma Hesabı ile Mevduat Arasındaki Farklar</h3><p>Mudarebe ortaklığı, fon kullanım alanları ve getiri mekanizması açısından net karşılaştırma.</p></div>
+            <span class="tool-cta">Yazıyı Oku →</span>
+        </a>
+        <a href="blog/enflasyonda-birikim-koruma.html" class="tool-link-card">
+            <div><span class="tool-badge">Bütçe &amp; Yatırım</span><h3>Enflasyonist Ortamda Birikimi Koruma Yolları</h3><p>Altın, sukuk, katılım fonları ve sepet stratejisiyle alım gücünü koruma rehberi.</p></div>
+            <span class="tool-cta">Yazıyı Oku →</span>
+        </a>
+    </div>
+</div>
+
+<div class="page-card guide-section">
     <h2>Faizsiz Finans ve Bütçe Planlaması Neden Önemlidir?</h2>
-    <p>Günümüzde bireysel birikimlerin enflasyon karşısında korunması kadar, bu birikimlerin etik ve inanç ilkelerine uygun şekilde yönetilmesi de büyük önem taşır. <strong>parahesap.site</strong>, hem geleneksel döviz ve altın çevirici ihtiyaçlarını karşılamak hem de zekat, fitre, katılma hesabı ve murabaha finansmanı gibi faizsiz finans araçlarını tek bir çatı altında anlaşılır rehberlerle sunmak amacıyla hazırlanmıştır.</p>
-    <h3>Sitedeki Araçlardan Nasıl Yararlanabilirsiniz?</h3>
-    <p>Birikimlerinizi planlarken yalnızca anlık kur bilgisini görmek çoğu zaman yeterli olmaz. Örneğin elinizdeki döviz ve altın varlıklarının toplam TL karşılığını hesapladıktan sonra, bu varlıkların dini açıdan nisap sınırına ulaşıp ulaşmadığını <a href="zekat-hesaplama.html">Zekat Hesaplama</a> sayfasından kontrol edebilirsiniz. Benzer şekilde katılım bankacılığı ürünlerini değerlendirirken kâr payı hesaplamaları ile mevduat mantığı arasındaki temel farkları <a href="blog/index.html">Finans Blogu</a> yazılarımızdan inceleyebilirsiniz.</p>
+    <p>Bireysel birikimleri enflasyon karşısında korurken aynı zamanda etik ve inanç ilkelerine sadık kalmak, bilinçli bir finansal planlama gerektirir. <strong>parahesap.site</strong>, hem güncel döviz ve altın çevirici ihtiyacını karşılamak hem de zekat, fitre, katılma hesabı ve murabaha finansmanı gibi konuları sade ve şeffaf hesaplama araçlarıyla sunmak için tasarlanmıştır.</p>
     <h3>Doğru Finansal Kararlar İçin Temel İlkeler</h3>
     <ul>
-        <li><strong>Net Varlık Takibi:</strong> Brüt birikimlerinizi kısa vadeli borçlarınızdan ayırarak gerçek net varlık durumunuzu görün.</li>
+        <li><strong>Net Varlık Takibi:</strong> Brüt birikimlerinizden kısa vadeli borçlarınızı düşerek gerçek net varlık durumunuzu ve nisap sınırını görün.</li>
         <li><strong>Reel Getiri Odaklılık:</strong> Nominal oranlar yerine stopaj sonrası net getiriyi ve enflasyon karşısındaki alım gücünü kıyaslayın.</li>
-        <li><strong>Kriter Bilinci:</strong> Katılım finansmanı veya BIST Katılım hisseleri seçerken yalnızca isme değil, güncel finansal oran kriterlerine dikkat edin.</li>
+        <li><strong>Kriter Bilinci:</strong> Katılım finansmanı veya BIST Katılım hisseleri seçerken güncel faaliyet alanı ve finansal oran kriterlerini kontrol edin.</li>
     </ul>
     <div class="faq-item">
         <h3>Bu sitedeki kurlar banka alış-satış kurlarıyla aynı mıdır?</h3>
@@ -129,7 +178,7 @@
     </div>
     <div class="faq-item">
         <h3>Hesaplama sonuçları kaydediliyor mu?</h3>
-        <p>Hayır. Tüm hesaplamalar doğrudan tarayıcınızda (istemci tarafında) çalışır; girdiğiniz tutarlar veya varlık bilgileri sunucularımıza kaydedilmez.</p>
+        <p>Hayır. Tüm hesaplamalar doğrudan tarayıcınızda çalışır; girdiğiniz tutarlar veya varlık bilgileri sunucularımıza gönderilmez.</p>
     </div>
 </div>
 
@@ -151,6 +200,6 @@
             <div>© 2026 parahesap.site — Tüm hakları saklıdır.</div>
         </div>
     </footer>
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=20261214"></script>
 </body>
 </html>

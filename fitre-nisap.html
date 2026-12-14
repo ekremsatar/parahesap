@@ -17,7 +17,7 @@
       gtag('js', new Date());
       gtag('config', 'G-GKXWCDPHMF');
     </script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261214">
 </head>
 <body>
     <header>
@@ -26,7 +26,7 @@
                 <div class="logo-icon">₺</div>
                 <div>
                     <div class="brand-title">parahesap.site</div>
-                    <div class="brand-sub">Faizsiz Finans, Zekat ve Hesaplama Rehberi</div>
+                    <div class="brand-sub">Faizsiz Finans, Zekat ve Canlı Hesaplama Portalı</div>
                 </div>
             </a>
             <button class="dark-btn" onclick="toggleDarkMode()" aria-label="Tema değiştir">🌙</button>
@@ -36,12 +36,12 @@
     <div class="container">
         <div class="live-ticker-bar">
             <div class="ticker-inner">
-                <span class="ticker-span">💵 USD/TRY: <strong id="t-usd">Yükleniyor...</strong></span>
-                <span class="ticker-span">💶 EUR/TRY: <strong id="t-eur">Yükleniyor...</strong></span>
-                <span class="ticker-span">💷 GBP/TRY: <strong id="t-gbp">Yükleniyor...</strong></span>
-                <span class="ticker-span">🏆 Gram Altın (Ref): <strong id="t-gold">3.150,00 TL</strong></span>
-                <span class="ticker-span">🟡 Çeyrek Altın (Ref): <strong id="t-ceyrek">5.150,00 TL</strong></span>
-                <span class="ticker-span">📡 Kaynak: <strong id="t-status">Güncelleniyor...</strong></span>
+                <span class="ticker-span">💵 USD/TRY: <strong id="t-usd">35.20 TL</strong></span>
+                <span class="ticker-span">💶 EUR/TRY: <strong id="t-eur">37.10 TL</strong></span>
+                <span class="ticker-span">💷 GBP/TRY: <strong id="t-gbp">44.50 TL</strong></span>
+                <span class="ticker-span">🏆 Gram Altın: <strong id="t-gold">3.150,00 TL</strong></span>
+                <span class="ticker-span">🟡 Çeyrek Altın: <strong id="t-ceyrek">5.150,00 TL</strong></span>
+                <span class="ticker-span">📡 Durum: <strong id="t-status">Güncelleniyor...</strong></span>
             </div>
         </div>
 
@@ -59,9 +59,9 @@
 
         <main>
             
-<div class="main-card">
+<div class="page-card">
     <div class="card-header"><h1>🕌 Fitre (Sadaka-i Fıtır) ve Nisap Eşiği Hesaplayıcı</h1></div>
-    <div class="info-note">📌 Nisap miktarı 80.18 gram (20 miskal) altın karşılığıdır. Fitre tutarı ise her yıl Diyanet İşleri Başkanlığı tarafından asgari tutar olarak açıklanır; kişi kendi günlük gıda harcamasına göre daha yüksek bir tutar da belirleyebilir.</div>
+    <div class="info-note">📌 Nisap miktarı 80.18 gram altın karşılığıdır. Fitre tutarı ise her yıl Diyanet İşleri Başkanlığı tarafından asgari tutar olarak açıklanır; kişi kendi günlük gıda harcamasına göre daha yüksek bir tutar da belirleyebilir.</div>
     <div class="form-grid">
         <div class="form-group"><label for="gram-fiyat">Gram Altın Referans Fiyatı (TL)</label><input type="number" id="gram-fiyat" value="3150" oninput="hesaplaNisapFitre()"></div>
         <div class="form-group"><label for="kisi-sayisi">Aile Birey Sayısı</label><input type="number" id="kisi-sayisi" value="4" oninput="hesaplaNisapFitre()"></div>
@@ -74,20 +74,15 @@
     </div>
 </div>
 
-<div class="main-card guide-section">
+<div class="page-card guide-section">
     <h2>Nisap Eşiği ve Fitre Hakkında Bilmeniz Gerekenler</h2>
-    <p><strong>Nisap</strong>, İslam hukukunda zekat, fitre ve kurban gibi mali ibadetlerle yükümlü olmanın asgari zenginlik ölçüsüdür. Peygamber Efendimiz döneminde 20 miskal altın olarak belirlenen bu ölçü, günümüzde yaklaşık <strong>80.18 gram</strong> (bazı kaynaklarda 85 gram) saf altına karşılık gelir.</p>
+    <p><strong>Nisap</strong>, İslam hukukunda zekat, fitre ve kurban gibi mali ibadetlerle yükümlü olmanın asgari zenginlik ölçüsüdür. Günümüzde yaklaşık <strong>80.18 gram</strong> saf altına karşılık gelir.</p>
     <h3>Fitre Kimlere Vaciptir ve Ne Zaman Verilir?</h3>
-    <p>Ramazan ayının sonuna yetişen ve temel ihtiyaçlarının dışında nisap miktarı mala sahip olan her Müslüman, kendisi ve bakmakla yükümlü olduğu küçük çocukları için fitre vermekle yükümlüdür. Fitre ödemesinde malın üzerinden bir yıl geçmesi şartı aranmaz.</p>
     <ul>
-        <li><strong>Ödeme Zamanı:</strong> Fitrenin Ramazan Bayramı namazından önce verilmesi müstehaptır; ancak ihtiyaç sahiplerinin bayram hazırlığı yapabilmesi için Ramazan ayı içinde ödenmesi de caizdir.</li>
-        <li><strong>Miktar Belirleme:</strong> Açıklanan rakam en alt sınırdır. İmkânı olan kişilerin kendi bir günlük (iki öğün) normal gıda harcamasını esas alarak fitre vermesi daha faziletlidir.</li>
+        <li><strong>Ödeme Zamanı:</strong> Fitrenin Ramazan Bayramı namazından önce verilmesi müstehaptır; Ramazan ayı içinde ödenmesi de caizdir.</li>
+        <li><strong>Miktar Belirleme:</strong> Açıklanan rakam en alt sınırdır. İmkânı olan kişilerin kendi bir günlük normal gıda harcamasını esas alması daha faziletlidir.</li>
         <li><strong>Kimlere Verilir?</strong> Zekat verilebilen ihtiyaç sahiplerine verilir; anne, baba, dede, nine, eş ve çocuklara verilmez.</li>
     </ul>
-    <div class="faq-item">
-        <h3>Fitre tutarı altın mı yoksa nakit olarak mı ödenir?</h3>
-        <p>Hem gıda maddesi olarak ayni hem de günümüz şartlarında ihtiyaç sahibinin ihtiyacını daha rahat karşılayabilmesi için nakit para olarak ödenmesi uygundur.</p>
-    </div>
 </div>
 
         </main>
@@ -108,6 +103,6 @@
             <div>© 2026 parahesap.site — Tüm hakları saklıdır.</div>
         </div>
     </footer>
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=20261214"></script>
 </body>
 </html>

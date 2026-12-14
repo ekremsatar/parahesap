@@ -29,7 +29,12 @@ function updateTickerUI() {
         "t-gbp": RATES.GBP.toFixed(2) + " TL",
         "t-gold": fmtTL(RATES.ALTIN),
         "t-ceyrek": fmtTL(RATES.CEYREK),
-        "t-status": RATES.source
+        "t-status": RATES.source,
+        "m-usd": RATES.USD.toFixed(2) + " TL",
+        "m-eur": RATES.EUR.toFixed(2) + " TL",
+        "m-gbp": RATES.GBP.toFixed(2) + " TL",
+        "m-gold": fmtTL(RATES.ALTIN),
+        "m-ceyrek": fmtTL(RATES.CEYREK)
     };
     Object.keys(map).forEach((id) => {
         const el = document.getElementById(id);
@@ -37,21 +42,75 @@ function updateTickerUI() {
     });
 }
 
-async function fetchLiveRates() {
+async function fetchWithTimeout(url, ms = 4500) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
     try {
-        const res = await fetch("https://open.er-api.com/v6/latest/USD");
-        if (!res.ok) throw new Error("API error");
-        const data = await res.json();
-        if (data && data.rates && data.rates.TRY) {
-            const usdTry = data.rates.TRY;
-            RATES.USD = usdTry;
-            RATES.EUR = usdTry / (data.rates.EUR || 0.94);
-            RATES.GBP = usdTry / (data.rates.GBP || 0.79);
-            RATES.source = "Güncel Döviz API";
-        }
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
     } catch (e) {
-        RATES.source = "Gösterge Kur";
+        clearTimeout(timer);
+        throw e;
     }
+}
+
+async function fetchLiveRates() {
+    // 1. Primary: Fawazahmed0 Currency API (CORS-friendly CDN + XAU gold)
+    try {
+        const data = await fetchWithTimeout("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json");
+        if (data && data.usd && data.usd.try) {
+            const usdTry = Number(data.usd.try);
+            RATES.USD = usdTry;
+            if (data.usd.eur) RATES.EUR = usdTry / Number(data.usd.eur);
+            if (data.usd.gbp) RATES.GBP = usdTry / Number(data.usd.gbp);
+            if (data.usd.xau && Number(data.usd.xau) > 0) {
+                const onsUsd = 1 / Number(data.usd.xau);
+                const gramTry = (onsUsd * usdTry) / 31.1034768;
+                if (gramTry > 500) {
+                    RATES.ALTIN = gramTry;
+                    RATES.CEYREK = gramTry * 1.63;
+                }
+            }
+            RATES.source = "Canlı Piyasa API";
+            updateTickerUI();
+            if (typeof hesaplaCevirici === "function") hesaplaCevirici();
+            return;
+        }
+    } catch (e) {}
+
+    // 2. Fallback: open.er-api.com
+    try {
+        const data = await fetchWithTimeout("https://open.er-api.com/v6/latest/USD");
+        if (data && data.rates && data.rates.TRY) {
+            const usdTry = Number(data.rates.TRY);
+            RATES.USD = usdTry;
+            if (data.rates.EUR) RATES.EUR = usdTry / Number(data.rates.EUR);
+            if (data.rates.GBP) RATES.GBP = usdTry / Number(data.rates.GBP);
+            RATES.source = "Canlı Döviz API";
+            updateTickerUI();
+            if (typeof hesaplaCevirici === "function") hesaplaCevirici();
+            return;
+        }
+    } catch (e) {}
+
+    // 3. Fallback: Frankfurter (ECB)
+    try {
+        const data = await fetchWithTimeout("https://api.frankfurter.app/latest?from=USD&to=TRY,EUR,GBP");
+        if (data && data.rates && data.rates.TRY) {
+            const usdTry = Number(data.rates.TRY);
+            RATES.USD = usdTry;
+            if (data.rates.EUR) RATES.EUR = usdTry / Number(data.rates.EUR);
+            if (data.rates.GBP) RATES.GBP = usdTry / Number(data.rates.GBP);
+            RATES.source = "ECB Referans API";
+            updateTickerUI();
+            if (typeof hesaplaCevirici === "function") hesaplaCevirici();
+            return;
+        }
+    } catch (e) {}
+
+    RATES.source = "Gösterge Kur";
     updateTickerUI();
     if (typeof hesaplaCevirici === "function") hesaplaCevirici();
 }
@@ -192,5 +251,6 @@ function filtreleKartlar(inputId, containerId, itemSelector) {
 document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     updateTickerUI();
+    if (typeof hesaplaCevirici === "function") hesaplaCevirici();
     fetchLiveRates();
 });
