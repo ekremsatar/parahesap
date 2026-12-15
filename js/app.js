@@ -1,9 +1,9 @@
 const RATES = {
-    USD: 35.20,
-    EUR: 37.10,
-    GBP: 44.50,
-    ALTIN: 3150.0,
-    CEYREK: 5150.0,
+    USD: 51.20,
+    EUR: 55.10,
+    GBP: 66.00,
+    ALTIN: 6100.0,
+    CEYREK: 9950.0,
     source: "Gösterge Kur"
 };
 
@@ -40,6 +40,11 @@ function updateTickerUI() {
         const el = document.getElementById(id);
         if (el) el.textContent = map[id];
     });
+
+    const zGram = document.getElementById("z-gram-fiyat");
+    if (zGram && !zGram.dataset.userEdited) {
+        zGram.value = Math.round(RATES.ALTIN);
+    }
 }
 
 async function fetchWithTimeout(url, ms = 4500) {
@@ -56,8 +61,40 @@ async function fetchWithTimeout(url, ms = 4500) {
     }
 }
 
+async function fetchFallbackGold() {
+    // Gold Fallback 1: gold-api.com
+    try {
+        const g1 = await fetchWithTimeout("https://api.gold-api.com/price/XAU");
+        if (g1 && Number(g1.price) > 1000) {
+            const gramTry = (Number(g1.price) * RATES.USD) / 31.1034768;
+            RATES.ALTIN = gramTry;
+            RATES.CEYREK = gramTry * 1.63;
+            return true;
+        }
+    } catch (e) {}
+
+    // Gold Fallback 2: Swissquote public feed
+    try {
+        const g2 = await fetchWithTimeout("https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/XAU/USD");
+        if (Array.isArray(g2) && g2[0] && g2[0].spreadProfilePrices && g2[0].spreadProfilePrices[0]) {
+            const onsUsd = Number(g2[0].spreadProfilePrices[0].bid);
+            if (onsUsd > 1000) {
+                const gramTry = (onsUsd * RATES.USD) / 31.1034768;
+                RATES.ALTIN = gramTry;
+                RATES.CEYREK = gramTry * 1.63;
+                return true;
+            }
+        }
+    } catch (e) {}
+
+    return false;
+}
+
 async function fetchLiveRates() {
-    // 1. Primary: Fawazahmed0 Currency API (CORS-friendly CDN + XAU gold)
+    let gotFx = false;
+    let gotGold = false;
+
+    // 1. Primary: Fawazahmed0 Currency API (FX + XAU)
     try {
         const data = await fetchWithTimeout("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json");
         if (data && data.usd && data.usd.try) {
@@ -65,54 +102,65 @@ async function fetchLiveRates() {
             RATES.USD = usdTry;
             if (data.usd.eur) RATES.EUR = usdTry / Number(data.usd.eur);
             if (data.usd.gbp) RATES.GBP = usdTry / Number(data.usd.gbp);
+            gotFx = true;
             if (data.usd.xau && Number(data.usd.xau) > 0) {
                 const onsUsd = 1 / Number(data.usd.xau);
                 const gramTry = (onsUsd * usdTry) / 31.1034768;
-                if (gramTry > 500) {
+                if (gramTry > 1000) {
                     RATES.ALTIN = gramTry;
                     RATES.CEYREK = gramTry * 1.63;
+                    gotGold = true;
                 }
             }
             RATES.source = "Canlı Piyasa API";
-            updateTickerUI();
-            if (typeof hesaplaCevirici === "function") hesaplaCevirici();
-            return;
         }
     } catch (e) {}
 
-    // 2. Fallback: open.er-api.com
-    try {
-        const data = await fetchWithTimeout("https://open.er-api.com/v6/latest/USD");
-        if (data && data.rates && data.rates.TRY) {
-            const usdTry = Number(data.rates.TRY);
-            RATES.USD = usdTry;
-            if (data.rates.EUR) RATES.EUR = usdTry / Number(data.rates.EUR);
-            if (data.rates.GBP) RATES.GBP = usdTry / Number(data.rates.GBP);
-            RATES.source = "Canlı Döviz API";
-            updateTickerUI();
-            if (typeof hesaplaCevirici === "function") hesaplaCevirici();
-            return;
-        }
-    } catch (e) {}
+    // 2. FX Fallback: open.er-api.com
+    if (!gotFx) {
+        try {
+            const data = await fetchWithTimeout("https://open.er-api.com/v6/latest/USD");
+            if (data && data.rates && data.rates.TRY) {
+                const usdTry = Number(data.rates.TRY);
+                RATES.USD = usdTry;
+                if (data.rates.EUR) RATES.EUR = usdTry / Number(data.rates.EUR);
+                if (data.rates.GBP) RATES.GBP = usdTry / Number(data.rates.GBP);
+                gotFx = true;
+                RATES.source = "Canlı Döviz API";
+            }
+        } catch (e) {}
+    }
 
-    // 3. Fallback: Frankfurter (ECB)
-    try {
-        const data = await fetchWithTimeout("https://api.frankfurter.app/latest?from=USD&to=TRY,EUR,GBP");
-        if (data && data.rates && data.rates.TRY) {
-            const usdTry = Number(data.rates.TRY);
-            RATES.USD = usdTry;
-            if (data.rates.EUR) RATES.EUR = usdTry / Number(data.rates.EUR);
-            if (data.rates.GBP) RATES.GBP = usdTry / Number(data.rates.GBP);
-            RATES.source = "ECB Referans API";
-            updateTickerUI();
-            if (typeof hesaplaCevirici === "function") hesaplaCevirici();
-            return;
-        }
-    } catch (e) {}
+    // 3. FX Fallback: Frankfurter (ECB)
+    if (!gotFx) {
+        try {
+            const data = await fetchWithTimeout("https://api.frankfurter.app/latest?from=USD&to=TRY,EUR,GBP");
+            if (data && data.rates && data.rates.TRY) {
+                const usdTry = Number(data.rates.TRY);
+                RATES.USD = usdTry;
+                if (data.rates.EUR) RATES.EUR = usdTry / Number(data.rates.EUR);
+                if (data.rates.GBP) RATES.GBP = usdTry / Number(data.rates.GBP);
+                gotFx = true;
+                RATES.source = "ECB Referans API";
+            }
+        } catch (e) {}
+    }
 
-    RATES.source = "Gösterge Kur";
+    // 4. If FX succeeded (or fallback) but Gold wasn't fetched yet, try Gold fallbacks
+    if (!gotGold) {
+        gotGold = await fetchFallbackGold();
+        if (gotFx && gotGold) {
+            RATES.source = "Canlı Piyasa API";
+        }
+    }
+
+    if (!gotFx && !gotGold) {
+        RATES.source = "Gösterge Kur";
+    }
+
     updateTickerUI();
     if (typeof hesaplaCevirici === "function") hesaplaCevirici();
+    if (typeof hesaplaZekat === "function" && document.getElementById("zekat-sonuc")) hesaplaZekat();
 }
 
 function hesaplaCevirici() {
@@ -147,7 +195,6 @@ function hesaplaZekat() {
     const resNet = document.getElementById("res-net");
     if (!box || !resVal || !resNet) return;
 
-    box.style.display = "block";
     resVal.textContent = fmtTL(zekat);
     if (netMatrah < nisapEsigi) {
         resNet.textContent = `Net Matrah: ${fmtTL(netMatrah)} — Nisap eşiği (${fmtTL(nisapEsigi)}) altında olduğu için zekat farz değildir.`;
@@ -161,8 +208,7 @@ function sifirlaZekat() {
         const el = document.getElementById(id);
         if (el) el.value = "0";
     });
-    const box = document.getElementById("zekat-sonuc");
-    if (box) box.style.display = "none";
+    hesaplaZekat();
 }
 
 function hesaplaNisapFitre() {
@@ -214,8 +260,8 @@ function hesaplaFinansman() {
 }
 
 const TARIHSEL_KURLAR = {
-    USD: { "2026": 35.20, "2025": 33.40, "2024": 32.80, "2023": 23.75, "2022": 16.56, "2021": 8.88, "2020": 7.01 },
-    EUR: { "2026": 37.10, "2025": 35.80, "2024": 35.40, "2023": 25.70, "2022": 17.39, "2021": 10.48, "2020": 8.03 }
+    USD: { "2026": 51.20, "2025": 38.50, "2024": 32.80, "2023": 23.75, "2022": 16.56, "2021": 8.88, "2020": 7.01 },
+    EUR: { "2026": 55.10, "2025": 41.20, "2024": 35.40, "2023": 25.70, "2022": 17.39, "2021": 10.48, "2020": 8.03 }
 };
 
 function hesaplaGecmisKur() {
@@ -250,7 +296,12 @@ function filtreleKartlar(inputId, containerId, itemSelector) {
 
 document.addEventListener("DOMContentLoaded", () => {
     initTheme();
+    const zGram = document.getElementById("z-gram-fiyat");
+    if (zGram) {
+        zGram.addEventListener("input", () => { zGram.dataset.userEdited = "1"; });
+    }
     updateTickerUI();
     if (typeof hesaplaCevirici === "function") hesaplaCevirici();
+    if (typeof hesaplaZekat === "function" && document.getElementById("zekat-sonuc")) hesaplaZekat();
     fetchLiveRates();
 });
